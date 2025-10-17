@@ -1,0 +1,4 @@
+if ! pgrep -x "shwr" >/dev/null; then
+    shwr
+fi
+
