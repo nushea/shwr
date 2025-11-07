@@ -130,14 +130,17 @@ void topText(){ //{{{where it gets all the data
         while (fgets(ch, 2, fp) != NULL) {
                 temp[i++] = ch[0];
         }
-        strncpy(temp, strstr(temp, "time=")+5, BUFFR);
-        *(strchr(temp, '\n')-3) = 0;
-
+        if(strstr(temp, "time=") != NULL){
+            strncpy(temp, strstr(temp, "time")+5, BUFFR);
+            *(strchr(temp, '\n')-3) = 0;
+        }
+        else strncpy(temp, "NO", 3);
         strcpy(PingText, temp);
-        PingText[strlen(PingText)-2] = 0;
+        if(strstr(temp, "NO") == NULL)
+            PingText[strlen(PingText)-2] = 0;
         strcat(PingText, "P");
-
-        pclose(fp);
+        if(fp)
+            pclose(fp);
     } //}}}
     { //{{{ Battery
 
@@ -465,7 +468,7 @@ int main() {
 
         int timestart = (int)time(NULL);
         /* event loop */
-        while ((int)time(NULL) - timestart < TIMER || (isFocused && isInteracted)) {
+        while (/*(int)time(NULL) - timestart < TIMER || (isFocused && isInteracted)*/1) {
             Window focused;
             int revert_to;
             XGetInputFocus(display, &focused, &revert_to);
